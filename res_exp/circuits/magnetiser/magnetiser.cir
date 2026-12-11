@@ -1,0 +1,41 @@
+.title Generic example driver (placeholder values)
+.include "magnetiser.lib"
+* Textbook capacitor-discharge H-bridge: four SCRs with opto-triac gate drive, crowbar diodes and RC snubbers.
+* All resistor and capacitor values are generic placeholders, not a real board.
+* High side: XQ1 (VBUS -> COIL_A), XQ3 (VBUS -> COIL_B); low side: XQ2 (COIL_A -> GND), XQ4 (COIL_B -> GND).
+* GP16 fires XQ1 + XQ4 (current COIL_A -> COIL_B); GP17 fires XQ2 + XQ3.
+XQ1 /VBUS GATE1 /COIL_A CLA100E1200HB
+XQ2 /COIL_A GATE2 GND CLA100E1200HB
+XQ3 /VBUS GATE3 /COIL_B CLA100E1200HB
+XQ4 /COIL_B GATE4 GND CLA100E1200HB
+D1 /COIL_A /VBUS DCROWBAR
+D2 GND /COIL_A DCROWBAR
+D3 /COIL_B /VBUS DCROWBAR
+D4 GND /COIL_B DCROWBAR
+* snubbers (generic placeholder values)
+RS1 /VBUS SNUB1 100
+CS1 SNUB1 /COIL_A 10n
+RS2 /COIL_A SNUB2 100
+CS2 SNUB2 GND 10n
+RS3 /VBUS SNUB3 100
+CS3 SNUB3 /COIL_B 10n
+RS4 /COIL_B SNUB4 100
+CS4 SNUB4 GND 10n
+* opto-triac gate drive: anode-fired through RG, LED fed from the Pico pin through RLED
+XU1 LED1 /PICO_GND GATE1 TRG1 VO4258H
+XU2 LED2 /PICO_GND GATE2 TRG2 VO4258H
+XU3 LED3 /PICO_GND GATE3 TRG3 VO4258H
+XU4 LED4 /PICO_GND GATE4 TRG4 VO4258H
+RG1 /VBUS TRG1 1k
+RG2 /COIL_A TRG2 1k
+RG3 /VBUS TRG3 1k
+RG4 /COIL_B TRG4 1k
+RLED1 /GP16 LED1 220
+RLED2 /GP17 LED2 220
+RLED3 /GP17 LED3 220
+RLED4 /GP16 LED4 220
+RGK1 GATE1 /COIL_A 10k
+RGK2 GATE2 GND 10k
+RGK3 GATE3 /COIL_B 10k
+RGK4 GATE4 GND 10k
+.end
